@@ -1,44 +1,62 @@
-import FakultasModel from '../model/fakultas.model.js'
+import FakultasModel from '../models/fakultas.model.js'
 import { apiResponse } from '../utils/response.js'
 
 class FakultasController {
   static async index(req, res) {
     const listFakultas = await FakultasModel.find()
-    
-    return apiResponse({
-      res,
-      status: 200,
-      message: 'List Fakultas',
-      data: listFakultas,
-    })
+    return apiResponse({ res, status: 200, data: listFakultas })
   }
 
   static async show(req, res) {
     const fakultasId = req.params.id
-
     const fakultas = await FakultasModel.findById(fakultasId)
 
-    return apiResponse({
-      res,
-      status: 200,
-      message: 'Detail Fakultas',
-      data: fakultas
-    })
+    if (!fakultas) {
+      return apiResponse({ res, status: 404, message: 'Fakultas tidak ditemukan' })
+    }
+
+    return apiResponse({ res, status: 200, data: fakultas })
   }
 
   static async store(req, res) {
-    const {name} = req.body
+    const { name } = req.body
 
-    const fakultas = await FakultasModel.create({
-      name : name
-    })
+    if (!name) {
+      return apiResponse({ res, status: 400, message: 'Nama fakultas wajib diisi' })
+    }
 
-    return apiResponse({
-      res,
-      status : 200,
-      message : "Fakultas berhasil di buat",
-      data : fakultas
-    })
+    const newFakultas = await FakultasModel.create({ name })
+    return apiResponse({ res, status: 201, data: newFakultas })
+  }
+
+  static async update(req, res) {
+    const fakultasId = req.params.id
+    const { name } = req.body
+
+    const exists = await FakultasModel.exists({ _id: fakultasId })
+    if (!exists) {
+      return apiResponse({ res, status: 404, message: 'Fakultas tidak ditemukan' })
+    }
+
+    const updateFakultas = await FakultasModel.findOneAndUpdate(
+      { _id: fakultasId },
+      { name },
+      { new: true }
+    )
+
+    return apiResponse({ res, status: 200, data: updateFakultas })
+  }
+
+  static async delete(req, res) {
+    const fakultasId = req.params.id
+
+    const exists = await FakultasModel.exists({ _id: fakultasId })
+    if (!exists) {
+      return apiResponse({ res, status: 404, message: 'Fakultas tidak ditemukan' })
+    }
+
+    await FakultasModel.findOneAndDelete({ _id: fakultasId })
+    return apiResponse({ res, status: 200, message: 'Fakultas berhasil dihapus', data: null })
   }
 }
 

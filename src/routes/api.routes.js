@@ -15,5 +15,8 @@ router.post('/upload', upload.single('file'), UploadController.store)
 router.get('/fakultas', FakultasController.index)
 router.get('/fakultas/:id', FakultasController.show)
 router.post('/fakultas', FakultasController.store)
+router.put('/fakultas/:id', FakultasController.update)
+router.patch('/fakultas/:id', FakultasController.update)
+router.delete('/fakultas/:id', FakultasController.delete)
 
 export default router

@@ -1,5 +1,6 @@
-import FakultasModel from '../models/fakultas.model.js'
-import { apiResponse } from '../utils/response.js'
+import FakultasModel from '../model/fakultas.model.js'
+import { storeFakultasSchema, updateFakultasSchema } from '../schemas/fakultas.schema.js'
+import { apiResponse, apiResponseValidation } from '../utils/response.js'
 
 class FakultasController {
   static async index(req, res) {
@@ -19,6 +20,15 @@ class FakultasController {
   }
 
   static async store(req, res) {
+    const result = storeFakultasSchema.safeParse(req.body)
+
+    if (!result.success) {
+      return apiResponseValidation({
+        res,
+        errors: result.error
+      })
+    }
+
     const { name } = req.body
 
     if (!name) {
@@ -31,6 +41,16 @@ class FakultasController {
 
   static async update(req, res) {
     const fakultasId = req.params.id
+
+    const result = updateFakultasSchema.safeParse(req.body)
+
+    if (!result.success) {
+      return apiResponseValidation({
+        res,
+        errors: result.error
+      })
+    }
+
     const { name } = req.body
 
     const exists = await FakultasModel.exists({ _id: fakultasId })

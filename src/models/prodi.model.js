@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose'
 
 const schema = new mongoose.Schema(
   {
@@ -14,14 +14,14 @@ const schema = new mongoose.Schema(
     },
     fakultas: {
       type: mongoose.Schema.ObjectId,
-      ref: "fakultas",
-      required : true
-    }
+      ref: 'fakultas',
+      required: true,
+    },
   },
   {
     timestamps: true,
   },
-);
+)
 
-const ProdiModel = mongoose.model("prodi", schema)
+const ProdiModel = mongoose.model('prodi', schema)
 export default ProdiModel

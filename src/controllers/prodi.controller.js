@@ -1,99 +1,114 @@
-import mongoose from "mongoose";
-import FakultasModel from "../model/fakultas.model.js";
-import {
-  storeProdiSchema,
-  updateProdiSchema,
-} from "../schemas/prodi.schema.js";
-import { apiResponse, apiResponseValidation } from "../utils/response.js";
-import ProdiModel from "../model/prodi.model.js";
+import mongoose from 'mongoose'
+
+import FakultasModel from '../models/fakultas.model.js'
+import ProdiModel from '../models/prodi.model.js'
+import { storeProdiSchema, updateProdiSchema } from '../schemas/prodi.schema.js'
+import { apiResponse, apiResponseValidation } from '../utils/response.js'
 
 class ProdiController {
   static async index(req, res) {
-    const listProdi = await ProdiModel.find().populate("fakultas");
+    const listProdi = await ProdiModel.find().populate('fakultas')
 
     return apiResponse({
       res,
       status: 200,
-      message: "List prodi",
+      message: 'List prodi',
       data: listProdi,
-    });
+    })
   }
 
-  static async show(req, res) {}
+  static async show(req, res) {
+    const prodiId = req.params.id
+    const prodi = await ProdiModel.findById(prodiId).populate('fakultas')
+    if (!prodi) {
+      return apiResponse({
+        res,
+        status: 404,
+        message: 'Prodi tidak ada',
+        data: null,
+      })
+    }
+    return apiResponse({
+      res,
+      status: 200,
+      message: 'Detail prodi',
+      data: prodi,
+    })
+  }
 
   static async store(req, res) {
-    const result = storeProdiSchema.safeParse(req.body);
+    const result = storeProdiSchema.safeParse(req.body)
 
     if (!result.success) {
       return apiResponseValidation({
         res,
         errors: result.error,
-      });
+      })
     }
 
-    const { kode, nama_prodi, fakultas_id } = result.data;
+    const { kode, nama_prodi, fakultas_id } = result.data
 
     const isExists = await FakultasModel.exists({
       _id: new mongoose.Types.ObjectId(fakultas_id),
-    });
+    })
 
     if (!isExists) {
       return apiResponse({
         res,
         status: 404,
-        message: "Fakultas tidak ada",
-      });
+        message: 'Fakultas tidak ada',
+      })
     }
 
     const newProdi = await ProdiModel.create({
       kode: kode,
       nama_prodi: nama_prodi,
       fakultas: fakultas_id,
-    });
+    })
 
     return apiResponse({
       res,
       status: 201,
-      message: "Prodi berhasil di buat",
+      message: 'Prodi berhasil di buat',
       data: newProdi,
-    });
+    })
   }
 
   static async update(req, res) {
-    const prodiId = req.params.id;
-    const result = updateProdiSchema.safeParse(req.body);
+    const prodiId = req.params.id
+    const result = updateProdiSchema.safeParse(req.body)
 
     if (!result.success) {
       return apiResponseValidation({
         res,
         errors: result.error,
-      });
+      })
     }
 
-    const prodi = await ProdiModel.findById(prodiId);
+    const prodi = await ProdiModel.findById(prodiId)
     if (!prodi) {
       return apiResponse({
         res,
         status: 404,
-        message: "Prodi tidak ada",
+        message: 'Prodi tidak ada',
         data: null,
-      });
+      })
     }
 
-    const { kode, nama_prodi, fakultas_id } = result.data;
+    const { kode, nama_prodi, fakultas_id } = result.data
 
     if (fakultas_id) {
       const isExists = await FakultasModel.exists({
         _id: new mongoose.Types.ObjectId(fakultas_id),
-      });
+      })
 
       if (!isExists) {
         return apiResponse({
           res,
           status: 404,
-          message: "Fakultas tidak ada",
+          message: 'Fakultas tidak ada',
           data: null,
-        });
+        })
       }
     }
 
@@ -107,14 +122,14 @@ class ProdiController {
       {
         new: true,
       },
-    ).populate("fakultas");
+    ).populate('fakultas')
 
     return apiResponse({
       res,
       status: 200,
-      message: "Data berhasil update",
+      message: 'Data berhasil update',
       data: updateProdi,
-    });
+    })
   }
 
   static async delete(req, res) {
@@ -125,18 +140,18 @@ class ProdiController {
       return apiResponse({
         res,
         status: 404,
-        message: "Prodi tidak ada",
-        data : null
+        message: 'Prodi tidak ada',
+        data: null,
       })
     }
 
     return apiResponse({
       res,
       status: 200,
-      message: "Prodi berhasil di hapus",
-      data : null
+      message: 'Prodi berhasil di hapus',
+      data: null,
     })
   }
 }
 
-export default ProdiController;
+export default ProdiController

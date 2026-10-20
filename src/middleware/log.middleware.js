@@ -1,5 +1,5 @@
 const logMiddleware = (req, res, next) => {
-  console.log("HALLO SAYA LOG MIDDLEWARE")
+  console.log('HALLO SAYA LOG MIDDLEWARE')
 
   next()
 }

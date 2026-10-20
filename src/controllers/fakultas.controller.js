@@ -1,4 +1,4 @@
-import FakultasModel from '../model/fakultas.model.js'
+import FakultasModel from '../models/fakultas.model.js'
 import { storeFakultasSchema, updateFakultasSchema } from '../schemas/fakultas.schema.js'
 import { apiResponse, apiResponseValidation } from '../utils/response.js'
 
@@ -25,7 +25,7 @@ class FakultasController {
     if (!result.success) {
       return apiResponseValidation({
         res,
-        errors: result.error
+        errors: result.error,
       })
     }
 
@@ -47,7 +47,7 @@ class FakultasController {
     if (!result.success) {
       return apiResponseValidation({
         res,
-        errors: result.error
+        errors: result.error,
       })
     }
 
@@ -61,7 +61,7 @@ class FakultasController {
     const updateFakultas = await FakultasModel.findOneAndUpdate(
       { _id: fakultasId },
       { name },
-      { new: true }
+      { new: true },
     )
 
     return apiResponse({ res, status: 200, data: updateFakultas })

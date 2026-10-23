@@ -1,114 +1,158 @@
-import mongoose from 'mongoose'
+import mongoose from "mongoose";
 
-import FakultasModel from '../models/fakultas.model.js'
-import ProdiModel from '../models/prodi.model.js'
-import { storeProdiSchema, updateProdiSchema } from '../schemas/prodi.schema.js'
-import { apiResponse, apiResponseValidation } from '../utils/response.js'
+import FakultasModel from "../models/fakultas.model.js";
+import ProdiModel from "../models/prodi.model.js";
+import {
+  storeProdiSchema,
+  updateProdiSchema,
+} from "../schemas/prodi.schema.js";
+import { apiResponse, apiResponseValidation } from "../utils/response.js";
 
 class ProdiController {
   static async index(req, res) {
-    const listProdi = await ProdiModel.find().populate('fakultas')
+    const {
+      search,
+      sort,
+      sortBy = "createdAt",
+      page = 1,
+      limit = 10,
+    } = req.query;
+
+    const currentPage = Math.max(1, parseInt(page, 10) || 1);
+    const perPage = Math.max(1, parseInt(limit, 10) || 10);
+    const skip = (currentPage - 1) * perPage;
+
+    const allowedSortFields = ["kode", "nama_prodi", "createdAt", "updatedAt"];
+    const sortField = allowedSortFields.includes(sortBy) ? sortBy : "createdAt";
+
+    const filter = {};
+    const sortOption = {
+      [sortField]: sort === "desc" ? -1 : 1,
+    };
+
+    if (search) {
+      filter.name = {
+        $regex: search,
+        $options: "i",
+      };
+    }
+
+    const [listProdi, totalData] = await Promise.all([
+      ProdiModel.find(filter)
+        .select({
+          _id: 1,
+          kode: 1,
+          nama_prodi: 1,
+          fakultas: 1,
+          createdAt: 1,
+          updatedAt: 1,
+        })
+        .sort(sortOption)
+        .skip(skip)
+        .limit(perPage)
+        .populate("fakultas"),
+    ]);
 
     return apiResponse({
       res,
       status: 200,
-      message: 'List prodi',
+      message: "List prodi",
       data: listProdi,
-    })
+    });
   }
 
   static async show(req, res) {
-    const prodiId = req.params.id
-    const prodi = await ProdiModel.findById(prodiId).populate('fakultas')
+    const prodiId = req.params.id;
+    const prodi = await ProdiModel.findById(prodiId).populate("fakultas");
     if (!prodi) {
       return apiResponse({
         res,
         status: 404,
-        message: 'Prodi tidak ada',
+        message: "Prodi tidak ada",
         data: null,
-      })
+      });
     }
     return apiResponse({
       res,
       status: 200,
-      message: 'Detail prodi',
+      message: "Detail prodi",
       data: prodi,
-    })
+    });
   }
 
   static async store(req, res) {
-    const result = storeProdiSchema.safeParse(req.body)
+    const result = storeProdiSchema.safeParse(req.body);
 
     if (!result.success) {
       return apiResponseValidation({
         res,
         errors: result.error,
-      })
+      });
     }
 
-    const { kode, nama_prodi, fakultas_id } = result.data
+    const { kode, nama_prodi, fakultas_id } = result.data;
 
     const isExists = await FakultasModel.exists({
       _id: new mongoose.Types.ObjectId(fakultas_id),
-    })
+    });
 
     if (!isExists) {
       return apiResponse({
         res,
         status: 404,
-        message: 'Fakultas tidak ada',
-      })
+        message: "Fakultas tidak ada",
+      });
     }
 
     const newProdi = await ProdiModel.create({
       kode: kode,
       nama_prodi: nama_prodi,
       fakultas: fakultas_id,
-    })
+    });
 
     return apiResponse({
       res,
       status: 201,
-      message: 'Prodi berhasil di buat',
+      message: "Prodi berhasil di buat",
       data: newProdi,
-    })
+    });
   }
 
   static async update(req, res) {
-    const prodiId = req.params.id
-    const result = updateProdiSchema.safeParse(req.body)
+    const prodiId = req.params.id;
+    const result = updateProdiSchema.safeParse(req.body);
 
     if (!result.success) {
       return apiResponseValidation({
         res,
         errors: result.error,
-      })
+      });
     }
 
-    const prodi = await ProdiModel.findById(prodiId)
+    const prodi = await ProdiModel.findById(prodiId);
     if (!prodi) {
       return apiResponse({
         res,
         status: 404,
-        message: 'Prodi tidak ada',
+        message: "Prodi tidak ada",
         data: null,
-      })
+      });
     }
 
-    const { kode, nama_prodi, fakultas_id } = result.data
+    const { kode, nama_prodi, fakultas_id } = result.data;
 
     if (fakultas_id) {
       const isExists = await FakultasModel.exists({
         _id: new mongoose.Types.ObjectId(fakultas_id),
-      })
+      });
 
       if (!isExists) {
         return apiResponse({
           res,
           status: 404,
-          message: 'Fakultas tidak ada',
+          message: "Fakultas tidak ada",
           data: null,
-        })
+        });
       }
     }
 
@@ -122,36 +166,36 @@ class ProdiController {
       {
         new: true,
       },
-    ).populate('fakultas')
+    ).populate("fakultas");
 
     return apiResponse({
       res,
       status: 200,
-      message: 'Data berhasil update',
+      message: "Data berhasil update",
       data: updateProdi,
-    })
+    });
   }
 
   static async delete(req, res) {
-    const prodiId = req.params.id
-    const prodi = await ProdiModel.findByIdAndDelete(prodiId)
+    const prodiId = req.params.id;
+    const prodi = await ProdiModel.findByIdAndDelete(prodiId);
 
     if (!prodi) {
       return apiResponse({
         res,
         status: 404,
-        message: 'Prodi tidak ada',
+        message: "Prodi tidak ada",
         data: null,
-      })
+      });
     }
 
     return apiResponse({
       res,
       status: 200,
-      message: 'Prodi berhasil di hapus',
+      message: "Prodi berhasil di hapus",
       data: null,
-    })
+    });
   }
 }
 
-export default ProdiController
+export default ProdiController;

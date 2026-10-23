@@ -16,7 +16,7 @@
     "fmt:check": "oxfmt --check",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "seed" : "node src/seeders/index.seeder.js"
+    "seed": "node src/seeders/index.seeder.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -34,7 +34,7 @@
   },
   "devDependencies": {
     "@types/jsonwebtoken": "^9.0.10",
-    "nodemon": "^1.14.10",
+    "nodemon": "^3.1.14",
     "oxfmt": "^0.72.0",
     "oxlint": "^1.81.0"
   }

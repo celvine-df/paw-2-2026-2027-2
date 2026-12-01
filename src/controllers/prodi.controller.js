@@ -31,7 +31,7 @@ class ProdiController {
     };
 
     if (search) {
-      filter.name = {
+      filter.nama_prodi = {
         $regex: search,
         $options: "i",
       };
@@ -51,13 +51,27 @@ class ProdiController {
         .skip(skip)
         .limit(perPage)
         .populate("fakultas"),
+
+      ProdiModel.countDocuments(filter)
     ]);
+
+    const totalPages = Math.ceil(totalData/perPage)
 
     return apiResponse({
       res,
       status: 200,
       message: "List prodi",
-      data: listProdi,
+      data: {
+        items: listProdi,
+        pagination: {
+          totalData,
+          totalPages,
+          currentPage,
+          perPage,
+          hasNextPage: currentPage < totalPages,
+          hasPrevPage: currentPage > 1
+        }
+      },
     });
   }
 

@@ -21,12 +21,8 @@
             ],
             "url": {
               "raw": "{{BASE_URL}}/fakultas?sort=asc&sortBy=name&limit=3&page=1",
-              "host": [
-                "{{BASE_URL}}"
-              ],
-              "path": [
-                "fakultas"
-              ],
+              "host": ["{{BASE_URL}}"],
+              "path": ["fakultas"],
               "query": [
                 {
                   "key": "search",
@@ -75,12 +71,8 @@
             },
             "url": {
               "raw": "{{BASE_URL}}/fakultas",
-              "host": [
-                "{{BASE_URL}}"
-              ],
-              "path": [
-                "fakultas"
-              ]
+              "host": ["{{BASE_URL}}"],
+              "path": ["fakultas"]
             }
           },
           "response": []
@@ -92,13 +84,8 @@
             "header": [],
             "url": {
               "raw": "{{BASE_URL}}/fakultas/6ac61e868f82e6c958c12e01",
-              "host": [
-                "{{BASE_URL}}"
-              ],
-              "path": [
-                "fakultas",
-                "6ac61e868f82e6c958c12e01"
-              ]
+              "host": ["{{BASE_URL}}"],
+              "path": ["fakultas", "6ac61e868f82e6c958c12e01"]
             }
           },
           "response": []
@@ -119,13 +106,8 @@
             },
             "url": {
               "raw": "{{BASE_URL}}/fakultas/123",
-              "host": [
-                "{{BASE_URL}}"
-              ],
-              "path": [
-                "fakultas",
-                "123"
-              ]
+              "host": ["{{BASE_URL}}"],
+              "path": ["fakultas", "123"]
             }
           },
           "response": []
@@ -137,13 +119,8 @@
             "header": [],
             "url": {
               "raw": "{{BASE_URL}}/fakultas/6ac61e868f82e6c958c12e01",
-              "host": [
-                "{{BASE_URL}}"
-              ],
-              "path": [
-                "fakultas",
-                "6ac61e868f82e6c958c12e01"
-              ]
+              "host": ["{{BASE_URL}}"],
+              "path": ["fakultas", "6ac61e868f82e6c958c12e01"]
             }
           },
           "response": []
@@ -169,12 +146,8 @@
             },
             "url": {
               "raw": "{{BASE_URL}}/prodi",
-              "host": [
-                "{{BASE_URL}}"
-              ],
-              "path": [
-                "prodi"
-              ]
+              "host": ["{{BASE_URL}}"],
+              "path": ["prodi"]
             }
           },
           "response": []
@@ -186,12 +159,8 @@
             "header": [],
             "url": {
               "raw": "{{BASE_URL}}/prodi?sort=asc&sortBy=kode&limit=10&page=1",
-              "host": [
-                "{{BASE_URL}}"
-              ],
-              "path": [
-                "prodi"
-              ],
+              "host": ["{{BASE_URL}}"],
+              "path": ["prodi"],
               "query": [
                 {
                   "key": "search",
@@ -235,13 +204,8 @@
             },
             "url": {
               "raw": "{{BASE_URL}}/prodi/6ac8cb57c5fdf4ca008dead4",
-              "host": [
-                "{{BASE_URL}}"
-              ],
-              "path": [
-                "prodi",
-                "6ac8cb57c5fdf4ca008dead4"
-              ]
+              "host": ["{{BASE_URL}}"],
+              "path": ["prodi", "6ac8cb57c5fdf4ca008dead4"]
             }
           },
           "response": []
@@ -253,13 +217,8 @@
             "header": [],
             "url": {
               "raw": "{{BASE_URL}}/prodi/6ac8cb57c5fdf4ca008dead4",
-              "host": [
-                "{{BASE_URL}}"
-              ],
-              "path": [
-                "prodi",
-                "6ac8cb57c5fdf4ca008dead4"
-              ]
+              "host": ["{{BASE_URL}}"],
+              "path": ["prodi", "6ac8cb57c5fdf4ca008dead4"]
             }
           },
           "response": []
@@ -285,12 +244,8 @@
             },
             "url": {
               "raw": "{{BASE_URL}}/register",
-              "host": [
-                "{{BASE_URL}}"
-              ],
-              "path": [
-                "register"
-              ]
+              "host": ["{{BASE_URL}}"],
+              "path": ["register"]
             }
           },
           "response": []
@@ -311,12 +266,8 @@
             },
             "url": {
               "raw": "{{BASE_URL}}/login",
-              "host": [
-                "{{BASE_URL}}"
-              ],
-              "path": [
-                "login"
-              ]
+              "host": ["{{BASE_URL}}"],
+              "path": ["login"]
             }
           },
           "response": []

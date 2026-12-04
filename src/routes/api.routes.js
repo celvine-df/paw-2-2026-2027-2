@@ -1,10 +1,10 @@
 import express from 'express'
 
+import AuthController from '../controllers/auth.controller.js'
 import FakultasController from '../controllers/fakultas.controller.js'
 import ProdiController from '../controllers/prodi.controller.js'
-import logMiddleware from '../middleware/log.middleware.js'
 import { authenticateJwt } from '../middleware/auth.js'
-import AuthController from '../controllers/auth.controller.js'
+import logMiddleware from '../middleware/log.middleware.js'
 
 const router = express.Router()
 

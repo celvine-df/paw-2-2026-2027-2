@@ -1,5 +1,4 @@
-import mongoose from "mongoose";
-
+import mongoose from 'mongoose'
 
 const schema = new mongoose.Schema(
   {
@@ -22,7 +21,7 @@ const schema = new mongoose.Schema(
   {
     timestamps: true,
   },
-);
+)
 
-const UserModel = mongoose.model("users", schema)
+const UserModel = mongoose.model('users', schema)
 export default UserModel
